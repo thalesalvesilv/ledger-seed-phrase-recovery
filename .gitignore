@@ -1,0 +1,5 @@
+ledger-seed
+ledger-seed.exe
+*.test
+*.out
+coverage.txt
