@@ -13,3 +13,10 @@ type Wordlist struct {
 	Index map[string]int
 }
 
+// LoadWordlist reads one word per line from path, ignoring blank lines and
+// surrounding whitespace. The order of the file defines the word indices.
+func LoadWordlist(path string) (*Wordlist, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("open wordlist: %w", err)
+	}
