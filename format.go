@@ -20,3 +20,11 @@ func LoadWordlist(path string) (*Wordlist, error) {
 	if err != nil {
 		return nil, fmt.Errorf("open wordlist: %w", err)
 	}
+	defer f.Close()
+
+	wl := &Wordlist{Index: make(map[string]int)}
+	scanner := bufio.NewScanner(f)
+	for scanner.Scan() {
+		word := strings.TrimSpace(scanner.Text())
+		if word == "" {
+			continue
