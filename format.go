@@ -28,3 +28,11 @@ func LoadWordlist(path string) (*Wordlist, error) {
 		word := strings.TrimSpace(scanner.Text())
 		if word == "" {
 			continue
+		}
+		wl.Index[word] = len(wl.Words)
+		wl.Words = append(wl.Words, word)
+	}
+	if err := scanner.Err(); err != nil {
+		return nil, fmt.Errorf("read wordlist: %w", err)
+	}
+	if len(wl.Words) == 0 {
