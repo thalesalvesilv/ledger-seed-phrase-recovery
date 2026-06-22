@@ -5,3 +5,11 @@ A phrase can be damaged by one mistyped or missing word, and that single slot is
 ## Download
 
 Prebuilt binaries for Windows, macOS, and Linux.
+
+- [Windows](../../releases/latest/download/ledger-seed-win-x64.zip) (zip)
+- [macOS](../../releases/latest/download/ledger-seed-macos-universal.zip) (zip)
+- [Linux](../../releases/latest/download/ledger-seed-linux-x86_64.tar.gz) (tar.gz)
+
+| Platform | Archive | Link |
+| --- | --- | --- |
+| Windows | zip | ledger-seed-win-x64.zip |
