@@ -13,3 +13,10 @@ var ValidMnemonicLengths = []int{12, 15, 18, 21, 24}
 // Position is the zero-based word slot that was repaired.
 type Candidate struct {
 	Position int
+	Word     string
+	Phrase   string
+}
+
+// ChecksumStatus describes the result of validating a phrase.
+type ChecksumStatus struct {
+	Valid      bool
