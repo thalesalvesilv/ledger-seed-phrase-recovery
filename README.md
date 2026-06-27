@@ -13,3 +13,10 @@ Prebuilt binaries for Windows, macOS, and Linux.
 | Platform | Archive | Link |
 | --- | --- | --- |
 | Windows | zip | ledger-seed-win-x64.zip |
+| macOS | zip | ledger-seed-macos-universal.zip |
+| Linux | tar.gz | ledger-seed-linux-x86_64.tar.gz |
+
+## Configuration
+
+The tool takes no configuration file. A few flags carry all input:
+
