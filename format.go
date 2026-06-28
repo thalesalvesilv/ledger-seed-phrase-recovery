@@ -36,3 +36,10 @@ func LoadWordlist(path string) (*Wordlist, error) {
 		return nil, fmt.Errorf("read wordlist: %w", err)
 	}
 	if len(wl.Words) == 0 {
+		return nil, fmt.Errorf("wordlist %q is empty", path)
+	}
+	return wl, nil
+}
+
+// Size reports how many words the list contains.
+func (w *Wordlist) Size() int {
