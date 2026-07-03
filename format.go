@@ -43,3 +43,10 @@ func LoadWordlist(path string) (*Wordlist, error) {
 
 // Size reports how many words the list contains.
 func (w *Wordlist) Size() int {
+	return len(w.Words)
+}
+
+// IndexOf returns the zero-based position of word, or -1 when absent.
+func (w *Wordlist) IndexOf(word string) int {
+	if idx, ok := w.Index[word]; ok {
+		return idx
