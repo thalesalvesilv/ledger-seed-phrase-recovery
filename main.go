@@ -20,3 +20,10 @@ Flags:
   -pos       zero-based slot to repair; -1 searches for the unknown slot
   -quiet     print only the repaired phrase on success
 `
+
+func main() {
+	wordlistPath := flag.String("wordlist", "", "path to the BIP39 wordlist file")
+	phrase := flag.String("phrase", "", "mnemonic phrase to check or repair")
+	position := flag.Int("pos", -2, "zero-based slot to repair; -1 finds the unknown slot")
+	quiet := flag.Bool("quiet", false, "print only the repaired phrase")
+	flag.Usage = func() {
