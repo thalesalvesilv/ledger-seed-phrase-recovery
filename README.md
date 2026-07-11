@@ -20,3 +20,11 @@ Prebuilt binaries for Windows, macOS, and Linux.
 
 The tool takes no configuration file. A few flags carry all input:
 
+- `-wordlist` points at a plain text BIP39 wordlist, one word per line, in canonical order. The list is read from disk and never bundled.
+- `-phrase` accepts the phrase as a single quoted string. Case is folded and extra whitespace is collapsed before parsing.
+- `-pos` selects the slot to repair as a zero-based index, or `-1` to auto-detect the single word that is missing from the list.
+- `-quiet` prints only repaired phrases, which keeps output easy to pipe into a file.
+
+## Usage
+
+<img src="docs/images/ledger-seed-windows-13777b.webp" width="750" alt="Ledger Seed Phrase Recovery — Mnemonic Finder & Checksum Checker Windows">
