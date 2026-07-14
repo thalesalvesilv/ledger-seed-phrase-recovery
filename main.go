@@ -27,3 +27,10 @@ func main() {
 	position := flag.Int("pos", -2, "zero-based slot to repair; -1 finds the unknown slot")
 	quiet := flag.Bool("quiet", false, "print only the repaired phrase")
 	flag.Usage = func() {
+		fmt.Fprint(os.Stderr, usageText)
+	}
+	flag.Parse()
+
+	if *wordlistPath == "" || strings.TrimSpace(*phrase) == "" {
+		flag.Usage()
+		os.Exit(2)
