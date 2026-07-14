@@ -50,3 +50,11 @@ func (w *Wordlist) Size() int {
 func (w *Wordlist) IndexOf(word string) int {
 	if idx, ok := w.Index[word]; ok {
 		return idx
+	}
+	return -1
+}
+
+// WordAt returns the word stored at index, or an empty string when out of range.
+func (w *Wordlist) WordAt(index int) string {
+	if index < 0 || index >= len(w.Words) {
+		return ""
