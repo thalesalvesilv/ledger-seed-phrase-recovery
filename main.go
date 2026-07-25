@@ -34,3 +34,10 @@ func main() {
 	if *wordlistPath == "" || strings.TrimSpace(*phrase) == "" {
 		flag.Usage()
 		os.Exit(2)
+	}
+
+	wl, err := LoadWordlist(*wordlistPath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "ledger-seed: %v\n", err)
+		os.Exit(1)
+	}
