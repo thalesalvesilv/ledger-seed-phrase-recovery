@@ -58,3 +58,11 @@ func (w *Wordlist) IndexOf(word string) int {
 func (w *Wordlist) WordAt(index int) string {
 	if index < 0 || index >= len(w.Words) {
 		return ""
+	}
+	return w.Words[index]
+}
+
+// NormalizeMnemonic lowercases the input and collapses whitespace into single
+// spaces so pasted phrases with stray newlines or tabs still parse.
+func NormalizeMnemonic(input string) []string {
+	fields := strings.Fields(strings.ToLower(strings.TrimSpace(input)))
