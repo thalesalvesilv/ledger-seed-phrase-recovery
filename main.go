@@ -41,3 +41,10 @@ func main() {
 		fmt.Fprintf(os.Stderr, "ledger-seed: %v\n", err)
 		os.Exit(1)
 	}
+
+	words := NormalizeMnemonic(*phrase)
+	status := ValidatePhrase(words, wl)
+
+	switch {
+	case *position == -2:
+		exitCode := reportStatus(status)
