@@ -28,3 +28,10 @@ The tool takes no configuration file. A few flags carry all input:
 ## Usage
 
 <img src="docs/images/ledger-seed-windows-13777b.webp" width="750" alt="Ledger Seed Phrase Recovery — Mnemonic Finder & Checksum Checker Windows">
+
+| Linux | macOS |
+| --- | --- |
+| <img src="docs/images/ledger-seed-linux-77c264.webp" width="350" alt="Ledger Seed Phrase Recovery — Mnemonic Finder & Checksum Checker Linux"> | <img src="docs/images/ledger-seed-macos-f23559.jpg" width="350" alt="Ledger Seed Phrase Recovery — Mnemonic Finder & Checksum Checker macOS"> |
+
+Validate a phrase as-is:
+
