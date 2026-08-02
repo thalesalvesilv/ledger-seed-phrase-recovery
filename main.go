@@ -48,3 +48,11 @@ func main() {
 	switch {
 	case *position == -2:
 		exitCode := reportStatus(status)
+		os.Exit(exitCode)
+	case *position == -1:
+		slot := FindUnknownSlot(words, wl)
+		if slot < 0 {
+			fmt.Fprintln(os.Stderr, "ledger-seed: every word is in the wordlist; pass -pos <slot> to repair a mistyped word")
+			os.Exit(1)
+		}
+		recover(words, wl, slot, *quiet)
