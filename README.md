@@ -35,3 +35,11 @@ The tool takes no configuration file. A few flags carry all input:
 
 Validate a phrase as-is:
 
+```
+ledger-seed -wordlist words.txt -phrase "word one two three four five six seven eight nine ten eleven"
+```
+
+Repair a known slot, for example slot 3:
+
+```
+ledger-seed -wordlist words.txt -phrase "word one two three four five six seven eight nine ten eleven" -pos 3
