@@ -43,3 +43,10 @@ Repair a known slot, for example slot 3:
 
 ```
 ledger-seed -wordlist words.txt -phrase "word one two three four five six seven eight nine ten eleven" -pos 3
+```
+
+Let the tool find the slot holding a word that is not in the list:
+
+```
+ledger-seed -wordlist words.txt -phrase "word one two three four five six seven eight nine ten eleven" -pos -1
+```
