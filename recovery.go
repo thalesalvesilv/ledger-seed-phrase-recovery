@@ -20,3 +20,11 @@ type Candidate struct {
 // ChecksumStatus describes the result of validating a phrase.
 type ChecksumStatus struct {
 	Valid      bool
+	WordCount  int
+	EntropyLen int
+	BadWord    int
+	BadWordTxt string
+	Checksum   string
+	Expected   string
+}
+
