@@ -50,3 +50,11 @@ Let the tool find the slot holding a word that is not in the list:
 ```
 ledger-seed -wordlist words.txt -phrase "word one two three four five six seven eight nine ten eleven" -pos -1
 ```
+
+## Output
+
+![Console verification output](docs/images/ledger-seed-view1-a5c641.webp)
+
+Validation prints the word count, entropy size in bits, the observed checksum bits and the expected ones, then a final status line. Recovery prints the repaired slot, the number of candidates and one full phrase per candidate. Only candidates whose checksum matches are listed, so a twelve word phrase usually narrows to a single result.
+
+## Local Build
