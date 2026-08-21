@@ -66,3 +66,10 @@ func (w *Wordlist) WordAt(index int) string {
 // spaces so pasted phrases with stray newlines or tabs still parse.
 func NormalizeMnemonic(input string) []string {
 	fields := strings.Fields(strings.ToLower(strings.TrimSpace(input)))
+	return fields
+}
+
+// FormatMnemonic renders words as a single space separated phrase.
+func FormatMnemonic(words []string) string {
+	return strings.Join(words, " ")
+}
