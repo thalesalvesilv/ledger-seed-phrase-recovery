@@ -58,3 +58,10 @@ ledger-seed -wordlist words.txt -phrase "word one two three four five six seven 
 Validation prints the word count, entropy size in bits, the observed checksum bits and the expected ones, then a final status line. Recovery prints the repaired slot, the number of candidates and one full phrase per candidate. Only candidates whose checksum matches are listed, so a twelve word phrase usually narrows to a single result.
 
 ## Local Build
+
+```
+go.mod
+main.go
+recovery.go
+format.go
+recovery_test.go
