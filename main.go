@@ -56,3 +56,10 @@ func main() {
 			os.Exit(1)
 		}
 		recover(words, wl, slot, *quiet)
+	default:
+		recover(words, wl, *position, *quiet)
+	}
+}
+
+func reportStatus(status ChecksumStatus) int {
+	fmt.Printf("words: %d\n", status.WordCount)
