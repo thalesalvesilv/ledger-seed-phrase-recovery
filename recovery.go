@@ -28,3 +28,10 @@ type ChecksumStatus struct {
 	Expected   string
 }
 
+// entropyBitsForWords returns the entropy size in bits for a phrase length.
+func entropyBitsForWords(n int) (int, error) {
+	for _, size := range ValidMnemonicLengths {
+		if size == n {
+			return n * 11 * 32 / 33, nil
+		}
+	}
