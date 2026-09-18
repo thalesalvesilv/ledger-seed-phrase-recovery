@@ -35,3 +35,11 @@ func entropyBitsForWords(n int) (int, error) {
 			return n * 11 * 32 / 33, nil
 		}
 	}
+	return 0, fmt.Errorf("unsupported word count %d (want 12, 15, 18, 21 or 24)", n)
+}
+
+// checksumBitsForWords returns the number of checksum bits appended to entropy.
+func checksumBitsForWords(n int) int {
+	return n * 11 / 33
+}
+
