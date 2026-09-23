@@ -73,3 +73,10 @@ go build ./...
 ```
 
 ## Limitations
+
+- Exactly one damaged word is supported per run; two or more bad slots need separate passes.
+- A checksum match confirms structure only, not that the phrase controls any particular account.
+- The wordlist is never shipped with the binary and must be supplied by the operator.
+- Nothing is uploaded, logged remotely or written to disk beyond what the shell redirects.
+
+MIT licensed; see LICENSE.
