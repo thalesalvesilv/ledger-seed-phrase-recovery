@@ -20,3 +20,10 @@ func sampleWordlist() *Wordlist {
 	}
 	return wl
 }
+
+// validSamplePhrase returns a 12 word phrase that satisfies the checksum for
+// the sample list by brute forcing the final word.
+func validSamplePhrase(t *testing.T, wl *Wordlist) []string {
+	t.Helper()
+	words := []string{"alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet", "kilo", ""}
+	for i := 0; i < wl.Size(); i++ {
