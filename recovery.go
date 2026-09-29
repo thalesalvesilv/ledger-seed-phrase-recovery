@@ -43,3 +43,10 @@ func checksumBitsForWords(n int) int {
 	return n * 11 / 33
 }
 
+// indicesToBits expands word indices into a bit string of 11 bits each.
+func indicesToBits(indices []int) string {
+	var b strings.Builder
+	b.Grow(len(indices) * 11)
+	for _, idx := range indices {
+		for shift := 10; shift >= 0; shift-- {
+			if idx&(1<<uint(shift)) != 0 {
