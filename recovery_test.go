@@ -27,3 +27,10 @@ func validSamplePhrase(t *testing.T, wl *Wordlist) []string {
 	t.Helper()
 	words := []string{"alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet", "kilo", ""}
 	for i := 0; i < wl.Size(); i++ {
+		words[11] = wl.WordAt(i)
+		if ValidatePhrase(words, wl).Valid {
+			return words
+		}
+	}
+	t.Fatalf("no checksum-valid phrase found for the sample wordlist")
+	return nil
