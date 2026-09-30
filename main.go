@@ -63,3 +63,10 @@ func main() {
 
 func reportStatus(status ChecksumStatus) int {
 	fmt.Printf("words: %d\n", status.WordCount)
+	if status.BadWord >= 0 {
+		fmt.Printf("status: invalid\n")
+		fmt.Printf("problem: %s\n", status.BadWordTxt)
+		return 1
+	}
+	if status.EntropyLen == 0 {
+		fmt.Printf("status: invalid\n")
