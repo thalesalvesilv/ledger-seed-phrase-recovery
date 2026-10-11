@@ -34,3 +34,10 @@ func validSamplePhrase(t *testing.T, wl *Wordlist) []string {
 	}
 	t.Fatalf("no checksum-valid phrase found for the sample wordlist")
 	return nil
+}
+
+func TestValidatePhraseChecksum(t *testing.T) {
+	wl := sampleWordlist()
+	valid := validSamplePhrase(t, wl)
+
+	status := ValidatePhrase(valid, wl)
