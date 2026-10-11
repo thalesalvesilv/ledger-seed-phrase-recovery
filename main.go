@@ -77,3 +77,10 @@ func reportStatus(status ChecksumStatus) int {
 	fmt.Printf("checksum: %s\n", status.Checksum)
 	fmt.Printf("expected: %s\n", status.Expected)
 	if status.Valid {
+		fmt.Printf("status: valid\n")
+		return 0
+	}
+	fmt.Printf("status: checksum mismatch\n")
+	return 1
+}
+
