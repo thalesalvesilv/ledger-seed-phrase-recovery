@@ -50,3 +50,11 @@ func indicesToBits(indices []int) string {
 	for _, idx := range indices {
 		for shift := 10; shift >= 0; shift-- {
 			if idx&(1<<uint(shift)) != 0 {
+				b.WriteByte('1')
+			} else {
+				b.WriteByte('0')
+			}
+		}
+	}
+	return b.String()
+}
