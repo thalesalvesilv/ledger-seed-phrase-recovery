@@ -41,3 +41,10 @@ func TestValidatePhraseChecksum(t *testing.T) {
 	valid := validSamplePhrase(t, wl)
 
 	status := ValidatePhrase(valid, wl)
+	if !status.Valid {
+		t.Fatalf("expected valid phrase, got checksum %s expected %s", status.Checksum, status.Expected)
+	}
+	if status.EntropyLen != 128 {
+		t.Fatalf("expected 128 entropy bits, got %d", status.EntropyLen)
+	}
+
