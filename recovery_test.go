@@ -48,3 +48,11 @@ func TestValidatePhraseChecksum(t *testing.T) {
 		t.Fatalf("expected 128 entropy bits, got %d", status.EntropyLen)
 	}
 
+	broken := make([]string, len(valid))
+	copy(broken, valid)
+	broken[11] = wl.WordAt((wl.IndexOf(valid[11]) + 1) % wl.Size())
+	if ValidatePhrase(broken, wl).Valid {
+		t.Fatalf("expected tampered phrase to fail the checksum")
+	}
+
+	unknown := make([]string, len(valid))
