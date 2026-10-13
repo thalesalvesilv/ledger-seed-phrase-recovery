@@ -84,3 +84,11 @@ func reportStatus(status ChecksumStatus) int {
 	return 1
 }
 
+func recover(words []string, wl *Wordlist, slot int, quiet bool) {
+	candidates, err := RecoverPhrase(words, wl, slot)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "ledger-seed: %v\n", err)
+		os.Exit(1)
+	}
+	if len(candidates) == 0 {
+		fmt.Fprintln(os.Stderr, "ledger-seed: no candidate passes the checksum for that slot")
