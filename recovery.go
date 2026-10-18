@@ -58,3 +58,10 @@ func indicesToBits(indices []int) string {
 	}
 	return b.String()
 }
+
+// bitsToBytes packs a bit string (length divisible by 8) into bytes.
+func bitsToBytes(bits string) []byte {
+	out := make([]byte, len(bits)/8)
+	for i := 0; i < len(out); i++ {
+		var v byte
+		for j := 0; j < 8; j++ {
