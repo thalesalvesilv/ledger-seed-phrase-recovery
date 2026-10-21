@@ -56,3 +56,10 @@ func TestValidatePhraseChecksum(t *testing.T) {
 	}
 
 	unknown := make([]string, len(valid))
+	copy(unknown, valid)
+	unknown[4] = "notaword"
+	bad := ValidatePhrase(unknown, wl)
+	if bad.Valid || bad.BadWord != 4 {
+		t.Fatalf("expected bad word at slot 4, got valid=%v slot=%d", bad.Valid, bad.BadWord)
+	}
+}
