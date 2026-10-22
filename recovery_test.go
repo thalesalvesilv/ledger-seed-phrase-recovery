@@ -63,3 +63,10 @@ func TestValidatePhraseChecksum(t *testing.T) {
 		t.Fatalf("expected bad word at slot 4, got valid=%v slot=%d", bad.Valid, bad.BadWord)
 	}
 }
+
+func TestRecoverPhraseFindsMissingWord(t *testing.T) {
+	wl := sampleWordlist()
+	valid := validSamplePhrase(t, wl)
+
+	broken := make([]string, len(valid))
+	copy(broken, valid)
