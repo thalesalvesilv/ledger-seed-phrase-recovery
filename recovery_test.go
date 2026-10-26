@@ -70,3 +70,10 @@ func TestRecoverPhraseFindsMissingWord(t *testing.T) {
 
 	broken := make([]string, len(valid))
 	copy(broken, valid)
+	broken[11] = ""
+
+	slot := FindUnknownSlot(broken, wl)
+	if slot != 11 {
+		t.Fatalf("expected unknown slot 11, got %d", slot)
+	}
+
