@@ -92,3 +92,10 @@ func recover(words []string, wl *Wordlist, slot int, quiet bool) {
 	}
 	if len(candidates) == 0 {
 		fmt.Fprintln(os.Stderr, "ledger-seed: no candidate passes the checksum for that slot")
+		os.Exit(1)
+	}
+	if quiet {
+		for _, c := range candidates {
+			fmt.Println(c.Phrase)
+		}
+		return
