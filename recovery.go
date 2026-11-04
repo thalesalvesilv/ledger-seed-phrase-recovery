@@ -65,3 +65,11 @@ func bitsToBytes(bits string) []byte {
 	for i := 0; i < len(out); i++ {
 		var v byte
 		for j := 0; j < 8; j++ {
+			v <<= 1
+			if bits[i*8+j] == '1' {
+				v |= 1
+			}
+		}
+		out[i] = v
+	}
+	return out
