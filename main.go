@@ -99,3 +99,10 @@ func recover(words []string, wl *Wordlist, slot int, quiet bool) {
 			fmt.Println(c.Phrase)
 		}
 		return
+	}
+	fmt.Printf("slot: %d (word %d)\n", slot, slot+1)
+	fmt.Printf("candidates: %d\n", len(candidates))
+	for _, c := range candidates {
+		fmt.Printf("- %s\n", c.Phrase)
+	}
+}
