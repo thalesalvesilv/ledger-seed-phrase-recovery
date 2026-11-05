@@ -77,3 +77,11 @@ func TestRecoverPhraseFindsMissingWord(t *testing.T) {
 		t.Fatalf("expected unknown slot 11, got %d", slot)
 	}
 
+	candidates, err := RecoverPhrase(broken, wl, slot)
+	if err != nil {
+		t.Fatalf("recover failed: %v", err)
+	}
+	if len(candidates) == 0 {
+		t.Fatalf("expected at least one candidate")
+	}
+
