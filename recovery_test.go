@@ -85,3 +85,10 @@ func TestRecoverPhraseFindsMissingWord(t *testing.T) {
 		t.Fatalf("expected at least one candidate")
 	}
 
+	want := FormatMnemonic(valid)
+	matched := false
+	for _, c := range candidates {
+		if c.Phrase == want {
+			matched = true
+		}
+		if !ValidatePhrase(strings.Fields(c.Phrase), wl).Valid {
