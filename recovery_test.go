@@ -92,3 +92,10 @@ func TestRecoverPhraseFindsMissingWord(t *testing.T) {
 			matched = true
 		}
 		if !ValidatePhrase(strings.Fields(c.Phrase), wl).Valid {
+			t.Fatalf("candidate %q does not validate", c.Phrase)
+		}
+	}
+	if !matched {
+		t.Fatalf("expected candidate %q among %d results", want, len(candidates))
+	}
+}
