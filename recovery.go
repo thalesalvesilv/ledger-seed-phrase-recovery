@@ -73,3 +73,10 @@ func bitsToBytes(bits string) []byte {
 		out[i] = v
 	}
 	return out
+}
+
+// bytesToBits renders bytes as a bit string, most significant bit first.
+func bytesToBits(data []byte) string {
+	var b strings.Builder
+	b.Grow(len(data) * 8)
+	for _, by := range data {
