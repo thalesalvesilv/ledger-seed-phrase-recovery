@@ -80,3 +80,11 @@ func bytesToBits(data []byte) string {
 	var b strings.Builder
 	b.Grow(len(data) * 8)
 	for _, by := range data {
+		for shift := 7; shift >= 0; shift-- {
+			if by&(1<<uint(shift)) != 0 {
+				b.WriteByte('1')
+			} else {
+				b.WriteByte('0')
+			}
+		}
+	}
