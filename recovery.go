@@ -88,3 +88,10 @@ func bytesToBits(data []byte) string {
 			}
 		}
 	}
+	return b.String()
+}
+
+// expectedChecksumBits derives the checksum bits for a set of word indices.
+func expectedChecksumBits(indices []int) (string, error) {
+	entropyBits, err := entropyBitsForWords(len(indices))
+	if err != nil {
