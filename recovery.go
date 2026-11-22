@@ -95,3 +95,10 @@ func bytesToBits(data []byte) string {
 func expectedChecksumBits(indices []int) (string, error) {
 	entropyBits, err := entropyBitsForWords(len(indices))
 	if err != nil {
+		return "", err
+	}
+	all := indicesToBits(indices)
+	entropy := bitsToBytes(all[:entropyBits])
+	digest := sha256.Sum256(entropy)
+	hashBits := bytesToBits(digest[:])
+	return hashBits[:checksumBitsForWords(len(indices))], nil
