@@ -102,3 +102,11 @@ func expectedChecksumBits(indices []int) (string, error) {
 	digest := sha256.Sum256(entropy)
 	hashBits := bytesToBits(digest[:])
 	return hashBits[:checksumBitsForWords(len(indices))], nil
+}
+
+// ValidatePhrase checks a phrase against the wordlist and BIP39 checksum.
+func ValidatePhrase(words []string, wl *Wordlist) ChecksumStatus {
+	status := ChecksumStatus{WordCount: len(words), BadWord: -1}
+	if _, err := entropyBitsForWords(len(words)); err != nil {
+		status.BadWordTxt = err.Error()
+		return status
