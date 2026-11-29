@@ -117,3 +117,11 @@ func ValidatePhrase(words []string, wl *Wordlist) ChecksumStatus {
 		if idx < 0 {
 			status.BadWord = i
 			status.BadWordTxt = fmt.Sprintf("word %d %q is not in the wordlist", i+1, word)
+			return status
+		}
+		indices[i] = idx
+	}
+	entropyBits, _ := entropyBitsForWords(len(words))
+	status.EntropyLen = entropyBits
+	all := indicesToBits(indices)
+	status.Checksum = all[entropyBits:]
