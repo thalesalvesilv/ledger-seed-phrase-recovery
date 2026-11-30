@@ -125,3 +125,10 @@ func ValidatePhrase(words []string, wl *Wordlist) ChecksumStatus {
 	status.EntropyLen = entropyBits
 	all := indicesToBits(indices)
 	status.Checksum = all[entropyBits:]
+	expected, err := expectedChecksumBits(indices)
+	if err != nil {
+		status.BadWordTxt = err.Error()
+		return status
+	}
+	status.Expected = expected
+	status.Valid = status.Checksum == expected
