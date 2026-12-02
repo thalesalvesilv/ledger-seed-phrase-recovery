@@ -132,3 +132,11 @@ func ValidatePhrase(words []string, wl *Wordlist) ChecksumStatus {
 	}
 	status.Expected = expected
 	status.Valid = status.Checksum == expected
+	return status
+}
+
+// RecoverPhrase searches a phrase with exactly one unknown or mistyped word.
+// A position of -1 means the slot is unknown and every wordlist entry is tried.
+// When position is a valid index, the current word at that slot is replaced by
+// every wordlist entry. Only candidates passing the checksum are returned.
+func RecoverPhrase(words []string, wl *Wordlist, position int) ([]Candidate, error) {
