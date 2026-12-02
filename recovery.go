@@ -140,3 +140,10 @@ func ValidatePhrase(words []string, wl *Wordlist) ChecksumStatus {
 // When position is a valid index, the current word at that slot is replaced by
 // every wordlist entry. Only candidates passing the checksum are returned.
 func RecoverPhrase(words []string, wl *Wordlist, position int) ([]Candidate, error) {
+	if _, err := entropyBitsForWords(len(words)); err != nil {
+		return nil, err
+	}
+	if position < -1 || position >= len(words) {
+		return nil, fmt.Errorf("position %d out of range for %d words", position, len(words))
+	}
+
