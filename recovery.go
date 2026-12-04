@@ -147,3 +147,11 @@ func RecoverPhrase(words []string, wl *Wordlist, position int) ([]Candidate, err
 		return nil, fmt.Errorf("position %d out of range for %d words", position, len(words))
 	}
 
+	work := make([]string, len(words))
+	copy(work, words)
+	indices := make([]int, len(words))
+	for i, word := range work {
+		if i == position {
+			continue
+		}
+		idx := wl.IndexOf(word)
