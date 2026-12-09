@@ -155,3 +155,10 @@ func RecoverPhrase(words []string, wl *Wordlist, position int) ([]Candidate, err
 			continue
 		}
 		idx := wl.IndexOf(word)
+		if idx < 0 {
+			return nil, fmt.Errorf("word %d %q is not in the wordlist; pass its position with -pos", i+1, word)
+		}
+		indices[i] = idx
+	}
+
+	var found []Candidate
