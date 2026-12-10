@@ -162,3 +162,11 @@ func RecoverPhrase(words []string, wl *Wordlist, position int) ([]Candidate, err
 	}
 
 	var found []Candidate
+	for candidateIdx := 0; candidateIdx < wl.Size(); candidateIdx++ {
+		indices[position] = candidateIdx
+		expected, err := expectedChecksumBits(indices)
+		if err != nil {
+			return nil, err
+		}
+		entropyBits, _ := entropyBitsForWords(len(indices))
+		all := indicesToBits(indices)
