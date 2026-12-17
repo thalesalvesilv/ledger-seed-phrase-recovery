@@ -177,3 +177,11 @@ func RecoverPhrase(words []string, wl *Wordlist, position int) ([]Candidate, err
 		found = append(found, Candidate{
 			Position: position,
 			Word:     work[position],
+			Phrase:   FormatMnemonic(work),
+		})
+	}
+	return found, nil
+}
+
+// FindUnknownSlot locates the single slot whose word is missing or invalid.
+func FindUnknownSlot(words []string, wl *Wordlist) int {
