@@ -170,3 +170,10 @@ func RecoverPhrase(words []string, wl *Wordlist, position int) ([]Candidate, err
 		}
 		entropyBits, _ := entropyBitsForWords(len(indices))
 		all := indicesToBits(indices)
+		if all[entropyBits:] != expected {
+			continue
+		}
+		work[position] = wl.WordAt(candidateIdx)
+		found = append(found, Candidate{
+			Position: position,
+			Word:     work[position],
