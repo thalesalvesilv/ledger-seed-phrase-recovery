@@ -185,3 +185,10 @@ func RecoverPhrase(words []string, wl *Wordlist, position int) ([]Candidate, err
 
 // FindUnknownSlot locates the single slot whose word is missing or invalid.
 func FindUnknownSlot(words []string, wl *Wordlist) int {
+	for i, word := range words {
+		if wl.IndexOf(word) < 0 {
+			return i
+		}
+	}
+	return -1
+}
